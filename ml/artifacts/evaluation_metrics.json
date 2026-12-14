@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "rows": 1500,
+    "features": 10,
+    "at_risk_positive_rate": 0.1013,
+    "score_mean": 77.41,
+    "score_std": 12.97,
+    "stream_distribution": {
+      "Computer Science": 323,
+      "Data Science": 300,
+      "Biotech & Health": 296,
+      "Commerce & FinTech": 303,
+      "Electronics": 278
+    }
+  },
+  "cv_folds": 5,
+  "regression": {
+    "algorithm": "Standardized Ridge Regression (L2 alpha=1.5)",
+    "r2_mean": 0.8988,
+    "rmse_mean": 4.1168,
+    "mae_mean": 3.2953
+  },
+  "classification": {
+    "algorithm": "L2-Regularized Logistic Risk Classifier",
+    "accuracy_mean": 0.9713,
+    "precision_mean": 0.9272,
+    "recall_mean": 0.7775,
+    "f1_mean": 0.8429
+  }
+}

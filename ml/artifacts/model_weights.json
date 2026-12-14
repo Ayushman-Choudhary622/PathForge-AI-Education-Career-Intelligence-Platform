@@ -1,0 +1,117 @@
+{
+  "version": "1.0.0",
+  "feature_columns": [
+    "attendance_pct",
+    "weekly_study_hours",
+    "assignment_completion_pct",
+    "prev_semester_gpa",
+    "mock_test_avg",
+    "practice_problems_weekly",
+    "lab_engagement_score",
+    "sleep_hours_avg",
+    "extracurricular_hours",
+    "backlogs_count"
+  ],
+  "feature_labels": {
+    "attendance_pct": "Attendance (%)",
+    "weekly_study_hours": "Weekly Study Hours",
+    "assignment_completion_pct": "Assignment Completion (%)",
+    "prev_semester_gpa": "Previous GPA (0-10)",
+    "mock_test_avg": "Mock Test Average (%)",
+    "practice_problems_weekly": "Weekly Practice Problems",
+    "lab_engagement_score": "Lab / Project Engagement",
+    "sleep_hours_avg": "Average Sleep (hrs/night)",
+    "extracurricular_hours": "Extracurricular Hours",
+    "backlogs_count": "Pending Backlogs"
+  },
+  "ridge_regression": {
+    "mean": [
+      83.181,
+      21.5582,
+      80.123667,
+      7.876873,
+      71.047333,
+      32.333333,
+      77.564267,
+      6.865067,
+      4.2312,
+      0.200667
+    ],
+    "std": [
+      8.693567,
+      5.576541,
+      10.212885,
+      0.984358,
+      11.524437,
+      9.080431,
+      11.257134,
+      0.962043,
+      2.338316,
+      0.550515
+    ],
+    "bias": 77.409333,
+    "coefficients": [
+      1.467495,
+      1.867937,
+      1.687825,
+      1.829014,
+      4.155908,
+      0.936831,
+      1.085852,
+      1.626478,
+      -0.172829,
+      -2.655278
+    ],
+    "feature_importance": {
+      "attendance_pct": 0.0839,
+      "weekly_study_hours": 0.1068,
+      "assignment_completion_pct": 0.0965,
+      "prev_semester_gpa": 0.1046,
+      "mock_test_avg": 0.2377,
+      "practice_problems_weekly": 0.0536,
+      "lab_engagement_score": 0.0621,
+      "sleep_hours_avg": 0.093,
+      "extracurricular_hours": 0.0099,
+      "backlogs_count": 0.1519
+    }
+  },
+  "logistic_risk": {
+    "mean": [
+      83.181,
+      21.5582,
+      80.123667,
+      7.876873,
+      71.047333,
+      32.333333,
+      77.564267,
+      6.865067,
+      4.2312,
+      0.200667
+    ],
+    "std": [
+      8.693567,
+      5.576541,
+      10.212885,
+      0.984358,
+      11.524437,
+      9.080431,
+      11.257134,
+      0.962043,
+      2.338316,
+      0.550515
+    ],
+    "bias": -3.997767,
+    "coefficients": [
+      -0.526602,
+      -0.234221,
+      -0.302161,
+      -0.219879,
+      -0.45814,
+      -0.153096,
+      -0.344788,
+      -0.152026,
+      0.142357,
+      1.329532
+    ]
+  }
+}
