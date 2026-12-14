@@ -196,6 +196,20 @@ def build_docx(output_path: Path):
         for p in paragraphs:
             doc.add_paragraph(p)
 
+        if heading.startswith("1."):
+            hero_img = DOCS_DIR / "pathforge_hero_visual.jpg"
+            if hero_img.exists():
+                doc.add_picture(str(hero_img), width=Inches(6.3))
+                cap = doc.add_paragraph("Overview Visual: PathForge Unified AI Education & Career Intelligence Hub")
+                cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+        if heading.startswith("3."):
+            flow_img = DOCS_DIR / "flowchart_user_journey.png"
+            if flow_img.exists():
+                doc.add_picture(str(flow_img), width=Inches(6.3))
+                cap = doc.add_paragraph("Flowchart 1: End-to-End Student & Career Intelligence Closed Loop")
+                cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
         if heading.startswith("4."):
             arch_img = DOCS_DIR / "architecture_diagram.png"
             if arch_img.exists():
@@ -208,6 +222,13 @@ def build_docx(output_path: Path):
             if ml_img.exists():
                 doc.add_picture(str(ml_img), width=Inches(6.3))
                 cap = doc.add_paragraph("Diagram 2: Reproducible 5-Fold Cross-Validation Training & Inference Pipeline")
+                cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+        if heading.startswith("9."):
+            ai_flow_img = DOCS_DIR / "flowchart_ai_decision.png"
+            if ai_flow_img.exists():
+                doc.add_picture(str(ai_flow_img), width=Inches(6.3))
+                cap = doc.add_paragraph("Flowchart 2: Zero-Hallucination Hybrid AI Decision & Fallback Pipeline")
                 cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
         if heading.startswith("10."):
@@ -318,6 +339,20 @@ def build_pdf(output_path: Path):
         for p in paragraphs:
             story.append(Paragraph(p, body_style))
 
+        if heading.startswith("1."):
+            hero_img = DOCS_DIR / "pathforge_hero_visual.jpg"
+            if hero_img.exists():
+                story.append(Spacer(1, 6))
+                story.append(RLImage(str(hero_img), width=6.4 * inch, height=3.6 * inch))
+                story.append(Paragraph("Overview Visual: PathForge Unified AI Education & Career Intelligence Hub", cap_style))
+
+        if heading.startswith("3."):
+            flow_img = DOCS_DIR / "flowchart_user_journey.png"
+            if flow_img.exists():
+                story.append(Spacer(1, 6))
+                story.append(RLImage(str(flow_img), width=6.6 * inch, height=2.45 * inch))
+                story.append(Paragraph("Flowchart 1: End-to-End Student & Career Intelligence Closed Loop", cap_style))
+
         if heading.startswith("4."):
             arch_img = DOCS_DIR / "architecture_diagram.png"
             if arch_img.exists():
@@ -331,6 +366,13 @@ def build_pdf(output_path: Path):
                 story.append(Spacer(1, 6))
                 story.append(RLImage(str(ml_img), width=6.6 * inch, height=3.11 * inch))
                 story.append(Paragraph("Diagram 2: Reproducible 5-Fold CV Training & Inference Pipeline", cap_style))
+
+        if heading.startswith("9."):
+            ai_flow_img = DOCS_DIR / "flowchart_ai_decision.png"
+            if ai_flow_img.exists():
+                story.append(Spacer(1, 6))
+                story.append(RLImage(str(ai_flow_img), width=6.6 * inch, height=2.22 * inch))
+                story.append(Paragraph("Flowchart 2: Zero-Hallucination Hybrid AI Decision & Fallback Pipeline", cap_style))
 
         if heading.startswith("10."):
             for fname, caption in SCREENSHOTS:

@@ -2,11 +2,35 @@
 
 **SVC Buildathon 2026 | Problem Statement 01 (AI-Powered Education & Career Intelligence Platform)**
 
-PathForge AI is a full-stack academic analytics, machine learning prediction, and career readiness platform. It unifies seven core PS-01 capabilities into a single workspace backed by a relational SQLite database (`node:sqlite`), a 5-fold cross-validated Python/NumPy ML pipeline, and optional Google Gemini (`@google/genai` `gemini-4-hydrogen`) generative coaching.
+![PathForge AI Visual Overview](docs/pathforge_hero_visual.jpg)
+
+PathForge AI is a full-stack academic analytics, machine learning prediction, and career readiness platform. It unifies all seven PS-01 capabilities inside a single closed-loop workspace backed by relational SQLite (`node:sqlite`), a 5-fold cross-validated Python/NumPy ML pipeline, and optional Google Gemini (`@google/genai` `gemini-4-hydrogen`) generative coaching — running completely at **$0 cost** with zero paid external services.
 
 ---
 
-## Core Modules (PS-01 Coverage)
+## Understand PathForge in 5 Seconds
+
+### End-to-End Student & Career Flow
+![End-to-End Student and Career Flowchart](docs/flowchart_user_journey.png)
+
+### Zero-Hallucination Hybrid AI Decision Flow
+![Zero-Hallucination Hybrid AI Decision Flowchart](docs/flowchart_ai_decision.png)
+
+### Interactive Pipeline Diagram
+```mermaid
+flowchart LR
+  A["1. Student Profile<br/>SQLite (node:sqlite)"] --> B["2. Explainable ML Engine<br/>Ridge R2=0.8988 | Risk Acc=97.1%"]
+  B --> C1["AI Admission Assistant"]
+  B --> C2["ATS Resume Analyzer"]
+  B --> C3["Career Match Engine"]
+  B --> C4["Mock Interview Lab"]
+  C1 & C2 & C3 & C4 --> D["4-Week Adaptive Learning Roadmap"]
+  D -. "Progress Updates Readiness" .-> A
+```
+
+---
+
+## Core Modules (100% PS-01 Coverage)
 
 1. **Cohort Overview & Early-Warning Command Center**: Real-time KPIs, stream-wise predicted readiness bars, risk distribution donut chart, and priority intervention queue.
 2. **Smart Student Management**: Searchable, stream-filterable student directory with persistent enrollment, metric updates, risk badges, and CSV cohort export.
@@ -19,7 +43,11 @@ PathForge AI is a full-stack academic analytics, machine learning prediction, an
 
 ---
 
-## Architecture & Tech Stack
+## System Architecture & ML Pipeline
+
+![System Architecture Diagram](docs/architecture_diagram.png)
+
+![ML Training and Inference Pipeline](docs/ml_pipeline_diagram.png)
 
 - **Frontend**: Next.js 16.5 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Lucide Icons
 - **Backend & Persistence**: Next.js Route Handlers + Node.js built-in `node:sqlite` (`DatabaseSync` in WAL mode)
@@ -57,6 +85,18 @@ node tests/verify_engines.mjs http://127.0.0.1:3000
 npm run ml:train
 ```
 This regenerates the 1,500-row dataset (`ml/student_career_dataset.csv`), runs 5-fold cross-validation, and updates `ml/artifacts/model_weights.json` and `ml/artifacts/evaluation_metrics.json`.
+
+---
+
+## Application Screenshots
+
+| Overview Dashboard | Score Predictor (XAI) |
+|---|---|
+| ![Overview](screenshots/01_overview_dashboard.png) | ![Predictor](screenshots/03_performance_predictor.png) |
+
+| AI Admission Assistant | AI Resume Analyzer |
+|---|---|
+| ![Admissions](screenshots/04_admission_assistant.png) | ![Resume](screenshots/05_resume_analyzer.png) |
 
 ---
 
