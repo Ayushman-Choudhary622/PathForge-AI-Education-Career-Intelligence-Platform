@@ -13,6 +13,10 @@ export interface InterviewEvaluation {
   technicalScore: number;
   structureScore: number;
   overallScore: number;
+  wordCount: number;
+  estimatedWpm: number | null;
+  fillerWordsFound: { word: string; count: number }[];
+  followUpQuestion: string;
   matchedConcepts: string[];
   missingConcepts: string[];
   feedback: string;
@@ -88,11 +92,26 @@ export const INTERVIEW_BANK: InterviewPrompt[] = [
   },
 ];
 
-export function evaluateInterviewAnswer(prompt: InterviewPrompt, answer: string): InterviewEvaluation {
+const FILLER_WORDS = ["um", "uh", "like", "basically", "actually", "literally", "you know", "sort of", "kind of"];
+
+export function evaluateInterviewAnswer(
+  prompt: InterviewPrompt,
+  answer: string,
+  elapsedSeconds?: number
+): InterviewEvaluation {
   const clean = answer.trim();
   const lower = clean.toLowerCase();
   const words = clean.split(/\s+/).filter(Boolean);
   const wordCount = words.length;
+
+  const fillerWordsFound = FILLER_WORDS.map((w) => {
+    const matches = lower.match(new RegExp(`\\b${w}\\b`, "g"));
+    return { word: w, count: matches ? matches.length : 0 };
+  }).filter((item) => item.count > 0);
+
+  const totalFillers = fillerWordsFound.reduce((s, f) => s + f.count, 0);
+  const estimatedWpm =
+    elapsedSeconds && elapsedSeconds >= 5 ? Math.round((wordCount / elapsedSeconds) * 60) : null;
 
   const matchedConcepts = prompt.expectedConcepts.filter((c) => lower.includes(c));
   const missingConcepts = prompt.expectedConcepts.filter((c) => !lower.includes(c));
@@ -100,9 +119,14 @@ export function evaluateInterviewAnswer(prompt: InterviewPrompt, answer: string)
   const structureSignals = ["first", "second", "then", "finally", "because", "result", "therefore", "1)", "2)", "step"];
   const structureHits = structureSignals.filter((s) => lower.includes(s)).length;
 
-  const clarityScore = Math.min(
-    100,
-    Math.round((wordCount >= 45 && wordCount <= 260 ? 68 : wordCount >= 20 ? 45 : 22) + Math.min(structureHits, 4) * 8)
+  const fillerPenalty = Math.min(18, totalFillers * 4);
+  const clarityScore = Math.max(
+    15,
+    Math.min(
+      100,
+      Math.round((wordCount >= 45 && wordCount <= 260 ? 68 : wordCount >= 20 ? 45 : 22) + Math.min(structureHits, 4) * 8) -
+        fillerPenalty
+    )
   );
   const technicalScore = Math.min(
     100,
@@ -124,15 +148,28 @@ export function evaluateInterviewAnswer(prompt: InterviewPrompt, answer: string)
     feedbackParts.push("Response is currently too brief or missing core technical anchors. Expand using numbered steps.");
   }
 
+  if (totalFillers > 0) {
+    feedbackParts.push(`Detected ${totalFillers} filler phrase(s) (${fillerWordsFound.map((f) => f.word).join(", ")}); pause cleanly instead.`);
+  }
   if (missingConcepts.length > 0) {
     feedbackParts.push(`Consider weaving in: ${missingConcepts.slice(0, 4).join(", ")}.`);
   }
+
+  const probeConcept = missingConcepts[0] || prompt.expectedConcepts[0];
+  const followUpQuestion =
+    missingConcepts.length > 0
+      ? `Follow-up Probe: How specifically does "${probeConcept}" change your production trade-offs or failure handling here?`
+      : `Follow-up Probe: Walk through an edge case where your solution for "${prompt.role}" would fail at 10x scale.`;
 
   return {
     clarityScore,
     technicalScore,
     structureScore,
     overallScore,
+    wordCount,
+    estimatedWpm,
+    fillerWordsFound,
+    followUpQuestion,
     matchedConcepts,
     missingConcepts,
     feedback: feedbackParts.join(" "),

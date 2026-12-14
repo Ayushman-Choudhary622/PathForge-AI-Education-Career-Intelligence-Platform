@@ -11,10 +11,14 @@ import { ResumeAnalyzer } from "@/components/ResumeAnalyzer";
 import { CareerExplorer } from "@/components/CareerExplorer";
 import { LearningPathBuilder } from "@/components/LearningPathBuilder";
 import { InterviewPrepStudio } from "@/components/InterviewPrepStudio";
+import { DigitalTwinCopilot } from "@/components/DigitalTwinCopilot";
+import { ProofOfWorkVerifier } from "@/components/ProofOfWorkVerifier";
 import type { ModuleTab, StudentWithPrediction } from "@/lib/types";
 
 const VALID_TABS: ModuleTab[] = [
   "overview",
+  "digital-twin",
+  "github-audit",
   "students",
   "predictor",
   "admissions",
@@ -90,6 +94,14 @@ function PathForgeWorkspace() {
           onNavigate={(t) => handleNavigate(t)}
         />
       )}
+      {activeTab === "digital-twin" && (
+        <DigitalTwinCopilot
+          student={activeStudent}
+          geminiKey={geminiKey}
+          onNavigate={(t) => handleNavigate(t)}
+        />
+      )}
+      {activeTab === "github-audit" && <ProofOfWorkVerifier student={activeStudent} />}
       {activeTab === "students" && (
         <StudentManager
           students={students}

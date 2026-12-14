@@ -122,6 +122,12 @@ export function OverviewDashboard({ students, activeStudent, onSelectStudent, on
         </div>
         <div className="flex items-center gap-2">
           <button
+            onClick={() => onNavigate("digital-twin")}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
+          >
+            AI Digital Twin &amp; Copilot <ArrowUpRight className="h-4 w-4" />
+          </button>
+          <button
             onClick={() => onNavigate("predictor")}
             className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition-colors cursor-pointer"
           >

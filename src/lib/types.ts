@@ -5,8 +5,14 @@ import type { ResumeAnalysisResult } from "@/lib/engines/resume";
 import type { CareerRecommendation } from "@/lib/engines/careers";
 import type { InterviewEvaluation, InterviewPrompt } from "@/lib/engines/interview";
 
+import type { GitHubAuditResult } from "@/lib/engines/githubVerifier";
+import type { DigitalTwinSimulation } from "@/lib/engines/trajectory";
+import type { CopilotResponse } from "@/lib/engines/copilot";
+
 export type ModuleTab =
   | "overview"
+  | "digital-twin"
+  | "github-audit"
   | "students"
   | "predictor"
   | "admissions"
@@ -27,4 +33,7 @@ export type {
   CareerRecommendation,
   InterviewEvaluation,
   InterviewPrompt,
+  GitHubAuditResult,
+  DigitalTwinSimulation,
+  CopilotResponse,
 };

@@ -125,13 +125,14 @@ async function main() {
     assert.equal(patchRes.status, 200);
   });
 
-  await check("POST /api/interview evaluates response with rubric", async () => {
+  await check("POST /api/interview evaluates response with rubric, WPM & follow-up", async () => {
     const res = await fetch(`${BASE}/api/interview`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         studentId: 1,
         promptId: "aiml-overfit",
+        elapsedSeconds: 40,
         answer:
           "First I check for data leakage and inspect 5-fold cross-validation learning curves. Then I add L2 regularization and prune noisy features.",
       }),
@@ -140,6 +141,49 @@ async function main() {
     const data = await res.json();
     assert.ok(data.evaluation.overallScore > 45);
     assert.ok(data.evaluation.matchedConcepts.includes("regularization"));
+    assert.ok(data.evaluation.followUpQuestion.length > 15);
+    assert.ok(data.evaluation.estimatedWpm > 10);
+  });
+
+  await check("GET /api/trajectory simulates 12-month Digital Twin + ROI matrix", async () => {
+    const res = await fetch(`${BASE}/api/trajectory?studentId=3&extraHours=5`);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.simulation.trajectory.length === 7);
+    assert.ok(data.simulation.scoreGain > 0);
+    assert.ok(data.simulation.roiMatrix.length === 3);
+  });
+
+  await check("POST /api/github-audit audits repository proof-of-work", async () => {
+    const res = await fetch(`${BASE}/api/github-audit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentId: 1,
+        username: "Ayushman-Choudhary622",
+        targetRole: "AI/ML Engineer",
+      }),
+    });
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.audit.proofOfWorkScore > 0);
+    assert.ok(Array.isArray(data.audit.topRepositories));
+  });
+
+  await check("POST /api/copilot orchestrates multi-engine strategy & SOP", async () => {
+    const res = await fetch(`${BASE}/api/copilot`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentId: 1,
+        mode: "strategy",
+        query: "Analyze risk drivers and top ROI move.",
+      }),
+    });
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.answer.length > 40);
+    assert.equal(data.evidenceTrace.length, 4);
   });
 }
 

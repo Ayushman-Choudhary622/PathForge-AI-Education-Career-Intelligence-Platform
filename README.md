@@ -30,6 +30,15 @@ flowchart LR
 
 ---
 
+## What Makes PathForge Stand Out (Beyond Standard Track Apps)
+
+- **12-Month AI Digital Twin & 3-Track Career ROI Simulator** (`/api/trajectory`): Compares a student's current academic trajectory against an AI-optimized path over 12 months and evaluates placement/admission ROI across Industry, Postgraduate/MS, and Fast-Track Internship tracks.
+- **Grounded Multi-Engine AI Copilot** (`/api/copilot`): Orchestrates Ridge Regression, Career Matcher, Admission Advisor, and the Digital Twin with an explicit **4-Engine Evidence Trace** — generating Executive Strategy, tailored **Statements of Purpose (SOP)**, and **Recruiter Cold Outreach** drafts.
+- **Live GitHub Proof-of-Work Verifier** (`/api/github-audit`): Queries the GitHub public REST API to cross-check a student's claimed resume skills against real repositories, commit recency, and languages, exposing unverified claims and recommending a targeted capstone project.
+- **Voice-Enabled Interview Lab with WPM & Filler Detection** (`/api/interview`): Adds browser Web Speech dictation, speaking-pace (WPM) & filler-word analysis, STAR rubric scoring, and dynamic follow-up probing questions.
+
+---
+
 ## Core Modules (100% PS-01 Coverage)
 
 1. **Cohort Overview & Early-Warning Command Center**: Real-time KPIs, stream-wise predicted readiness bars, risk distribution donut chart, and priority intervention queue.
@@ -90,13 +99,21 @@ This regenerates the 1,500-row dataset (`ml/student_career_dataset.csv`), runs 5
 
 ## Application Screenshots
 
-| Overview Dashboard | Score Predictor (XAI) |
+| Overview Dashboard | AI Digital Twin & Multi-Engine Copilot |
 |---|---|
-| ![Overview](screenshots/01_overview_dashboard.png) | ![Predictor](screenshots/03_performance_predictor.png) |
+| ![Overview](screenshots/01_overview_dashboard.png) | ![Digital Twin](screenshots/02_ai_digital_twin_copilot.png) |
 
-| AI Admission Assistant | AI Resume Analyzer |
+| Live GitHub Proof-of-Work Verifier | Explainable Score Predictor (XAI) |
 |---|---|
-| ![Admissions](screenshots/04_admission_assistant.png) | ![Resume](screenshots/05_resume_analyzer.png) |
+| ![GitHub Audit](screenshots/03_github_proof_of_work.png) | ![Predictor](screenshots/04_performance_predictor.png) |
+
+| AI Admission Assistant | AI Resume & ATS Analyzer |
+|---|---|
+| ![Admissions](screenshots/05_admission_assistant.png) | ![Resume](screenshots/06_resume_analyzer.png) |
+
+| Personalized Learning Path | Voice & Rubric Interview Studio |
+|---|---|
+| ![Learning Path](screenshots/07_learning_path_generator.png) | ![Interview Prep](screenshots/08_interview_prep_assistant.png) |
 
 ---
 

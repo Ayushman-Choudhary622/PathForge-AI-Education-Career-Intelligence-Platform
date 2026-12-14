@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
     const promptId = String(body.promptId || "");
     const answer = String(body.answer || "").trim();
     const studentId = body.studentId ? Number(body.studentId) : null;
+    const elapsedSeconds = body.elapsedSeconds ? Number(body.elapsedSeconds) : undefined;
 
     const prompt = INTERVIEW_BANK.find((p) => p.id === promptId) ?? INTERVIEW_BANK[0];
     if (answer.length < 15) {
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const evaluation = evaluateInterviewAnswer(prompt, answer);
+    const evaluation = evaluateInterviewAnswer(prompt, answer, elapsedSeconds);
 
     const gemini = await generateWithGemini({
       systemInstruction:

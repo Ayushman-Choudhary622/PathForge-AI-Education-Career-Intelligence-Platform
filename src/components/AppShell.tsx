@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import {
   Activity,
+  Bot,
   Briefcase,
   Compass,
   FileSearch,
+  GitBranch,
   GraduationCap,
   KeyRound,
   LayoutDashboard,
@@ -29,6 +31,8 @@ interface Props {
 
 const NAV_ITEMS: { id: ModuleTab; label: string; icon: React.ReactNode }[] = [
   { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
+  { id: "digital-twin", label: "AI Twin & Copilot", icon: <Bot className="h-4 w-4" /> },
+  { id: "github-audit", label: "GitHub Proof-of-Work", icon: <GitBranch className="h-4 w-4" /> },
   { id: "students", label: "Student Management", icon: <Users className="h-4 w-4" /> },
   { id: "predictor", label: "Score Predictor", icon: <Activity className="h-4 w-4" /> },
   { id: "admissions", label: "Admission Assistant", icon: <GraduationCap className="h-4 w-4" /> },

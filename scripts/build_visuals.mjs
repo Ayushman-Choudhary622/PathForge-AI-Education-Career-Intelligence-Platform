@@ -80,13 +80,13 @@ const JOURNEY_FLOW_HTML = `<!DOCTYPE html>
 
     <div class="node amber">
       <div>
-        <div class="step">Step 3 · Advise &amp; Audit</div>
-        <div class="title">4 Career &amp; Academic Labs</div>
+        <div class="step">Step 3 · Verify &amp; Simulate</div>
+        <div class="title">Standout AI Differentiators</div>
         <ul class="list">
-          <li>AI Admission Cutoff &amp; Waivers</li>
-          <li>ATS Resume Audit &amp; Rewrites</li>
-          <li>7-Track Career Skill Matcher</li>
-          <li>Timed STAR &amp; Tech Interview Lab</li>
+          <li>12-Month Digital Twin &amp; ROI</li>
+          <li>Live GitHub Proof-of-Work Audit</li>
+          <li>Multi-Engine Copilot + SOP Draft</li>
+          <li>Voice Mic, WPM &amp; STAR Probing</li>
         </ul>
       </div>
     </div>

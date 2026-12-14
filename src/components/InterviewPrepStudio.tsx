@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { CheckCircle2, MessageSquareCode, Play, Sparkles, Timer } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { CheckCircle2, MessageSquareCode, Mic, MicOff, Play, Sparkles, Timer } from "lucide-react";
 import type { InterviewEvaluation, InterviewPrompt, StudentWithPrediction } from "@/lib/types";
 
 interface Props {
@@ -30,6 +30,9 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
   const [loading, setLoading] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(180);
   const [timerActive, setTimerActive] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState("");
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
     fetch("/api/interview")
@@ -51,11 +54,64 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
 
   const activePrompt = prompts.find((p) => p.id === selectedId) ?? prompts[0];
 
+  function toggleVoiceDictation() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      setListening(false);
+      return;
+    }
+
+    const w = window as unknown as Record<string, unknown>;
+    const SpeechRec = (w.SpeechRecognition || w.webkitSpeechRecognition) as
+      | (new () => {
+          continuous: boolean;
+          interimResults: boolean;
+          lang: string;
+          onresult: (ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+          onerror: () => void;
+          onend: () => void;
+          start: () => void;
+          stop: () => void;
+        })
+      | undefined;
+
+    if (!SpeechRec) {
+      setVoiceNote("Browser SpeechRecognition unavailable here — type directly or use Chrome/Edge.");
+      return;
+    }
+
+    const rec = new SpeechRec();
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.lang = "en-US";
+    rec.onresult = (ev) => {
+      const lastIdx = ev.results.length - 1;
+      const transcript = ev.results[lastIdx][0].transcript;
+      setAnswer((prev) => (prev ? `${prev.trim()} ${transcript}` : transcript));
+    };
+    rec.onerror = () => {
+      setListening(false);
+      setVoiceNote("Microphone permission denied or unavailable.");
+    };
+    rec.onend = () => setListening(false);
+    rec.start();
+    recognitionRef.current = rec;
+    setVoiceNote("Listening via browser Web Speech API...");
+    setListening(true);
+    if (!timerActive) setTimerActive(true);
+  }
+
   async function submitResponse(e?: React.FormEvent) {
     e?.preventDefault();
     if (!activePrompt) return;
     setLoading(true);
     setTimerActive(false);
+    if (listening) {
+      recognitionRef.current?.stop();
+      setListening(false);
+    }
+
+    const elapsedSeconds = 180 - secondsLeft > 5 ? 180 - secondsLeft : 38;
     try {
       const res = await fetch("/api/interview", {
         method: "POST",
@@ -64,6 +120,7 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
           studentId: student.id,
           promptId: activePrompt.id,
           answer,
+          elapsedSeconds,
           geminiApiKey: geminiKey,
         }),
       });
@@ -86,36 +143,51 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            AI Interview Preparation Assistant
+            AI Voice &amp; Rubric Interview Lab
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Mock Technical & STAR Behavioral Interview Lab
+            Mock Technical &amp; STAR Behavioral Interview Studio
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Practice role-aligned technical and behavioral questions with instant multi-criterion rubric scoring.
+            Includes browser voice dictation, speaking pace (WPM) &amp; filler-word detection, STAR scoring, and follow-up probing.
           </p>
         </div>
-        <button
-          onClick={() => {
-            setSecondsLeft(180);
-            setTimerActive((v) => !v);
-          }}
-          className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
-            timerActive
-              ? "border-rose-300 bg-rose-50 text-rose-700"
-              : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-          }`}
-        >
-          <Timer className="h-4 w-4" />
-          <span className="font-[family-name:var(--font-mono)] tabular-nums">
-            {mm}:{ss}
-          </span>
-          {timerActive ? "Pause Timer" : "Start 3m Drill"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleVoiceDictation}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold cursor-pointer ${
+              listening
+                ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+            {listening ? "Stop Mic" : "Voice Dictate"}
+          </button>
+          <button
+            onClick={() => {
+              setSecondsLeft(180);
+              setTimerActive((v) => !v);
+            }}
+            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+              timerActive
+                ? "border-rose-300 bg-rose-50 text-rose-700"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <Timer className="h-4 w-4" />
+            <span className="font-[family-name:var(--font-mono)] tabular-nums">
+              {mm}:{ss}
+            </span>
+            {timerActive ? "Pause Timer" : "Start 3m Drill"}
+          </button>
+        </div>
       </div>
 
+      {voiceNote && <p className="text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">{voiceNote}</p>}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: Question + Answer Box */}
         <div className="lg:col-span-7 space-y-4">
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap gap-1.5">
@@ -154,7 +226,7 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
                 rows={7}
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
-                placeholder="Structure your answer using First/Second/Then or Situation-Task-Action-Result..."
+                placeholder="Speak via Voice Dictate or structure your answer using First/Second/Then or STAR..."
                 className="w-full rounded-lg border border-slate-200 p-3 text-sm leading-relaxed focus:border-blue-500 focus:outline-none"
               />
               <div className="flex items-center justify-between">
@@ -196,14 +268,13 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
           )}
         </div>
 
-        {/* Right: Rubric Evaluation */}
         <div className="lg:col-span-5 space-y-4">
           {!evaluation ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
               <MessageSquareCode className="mx-auto h-10 w-10 text-slate-300" />
-              <h3 className="mt-3 text-sm font-semibold text-slate-800">Instant Rubric Feedback</h3>
+              <h3 className="mt-3 text-sm font-semibold text-slate-800">Instant Rubric &amp; Pace Feedback</h3>
               <p className="mt-1 text-xs text-slate-500">
-                Submit your response to see Clarity, Technical Depth, and STAR Structure scores plus an ideal answer blueprint.
+                Submit your response to analyze Clarity, Technical Depth, STAR Structure, WPM pacing, filler words, and a follow-up probing question.
               </p>
               <button
                 onClick={() => submitResponse()}
@@ -221,9 +292,14 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
                     {evaluation.overallScore}/100
                   </div>
                 </div>
-                <span className="text-[11px] font-[family-name:var(--font-mono)] text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                  {engine}
-                </span>
+                <div className="text-right">
+                  <span className="text-[11px] font-[family-name:var(--font-mono)] text-slate-500 bg-slate-100 px-2 py-1 rounded">
+                    {engine}
+                  </span>
+                  <div className="mt-1 text-[11px] font-mono text-slate-500">
+                    {evaluation.wordCount} words {evaluation.estimatedWpm ? `· ~${evaluation.estimatedWpm} WPM` : ""}
+                  </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -252,6 +328,10 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
                   <Sparkles className="h-3.5 w-3.5 text-blue-600" /> Interviewer Coaching
                 </div>
                 {evaluation.feedback}
+              </div>
+
+              <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950">
+                <span className="font-bold">Next AI Probe:</span> {evaluation.followUpQuestion.replace(/^Follow-up Probe:\s*/i, "")}
               </div>
 
               <div>

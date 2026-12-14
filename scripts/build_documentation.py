@@ -31,13 +31,13 @@ METRICS = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
 
 SCREENSHOTS = [
     ("01_overview_dashboard.png", "Figure 1: Cohort Intelligence Overview Dashboard — KPIs, Stream Readiness & Risk Donut"),
-    ("02_student_management.png", "Figure 2: Smart Student Management — Searchable Cohort Directory, ML Tiers & CSV Export"),
-    ("03_performance_predictor.png", "Figure 3: Explainable ML Performance Predictor — Live What-If Sliders & Feature Attribution"),
-    ("04_admission_assistant.png", "Figure 4: AI Admission Assistant — Program Cutoffs, Scholarship Waivers & Advisor Q&A"),
-    ("05_resume_analyzer.png", "Figure 5: AI Resume & ATS Analyzer — Keyword Match, Impact Score & Bullet Rewrites"),
-    ("06_career_recommendations.png", "Figure 6: Career Recommendation Engine — Multi-Factor Skill Overlap & Salary Outlook"),
+    ("02_ai_digital_twin_copilot.png", "Figure 2: AI Digital Twin & Multi-Engine Copilot — 12-Month Trajectory, ROI Matrix & Evidence Trace"),
+    ("03_github_proof_of_work.png", "Figure 3: Live GitHub Proof-of-Work Verifier — Code Evidence Audit vs. Resume Claims"),
+    ("04_performance_predictor.png", "Figure 4: Explainable ML Performance Predictor — Live What-If Sliders & Feature Attribution"),
+    ("05_admission_assistant.png", "Figure 5: AI Admission Assistant — Program Cutoffs, Scholarship Waivers & Advisor Q&A"),
+    ("06_resume_analyzer.png", "Figure 6: AI Resume & ATS Analyzer — Keyword Match, Impact Score & Bullet Rewrites"),
     ("07_learning_path_generator.png", "Figure 7: Personalized Learning Path Generator — Adaptive 4-Week Sprint & Task Checklists"),
-    ("08_interview_prep_assistant.png", "Figure 8: AI Interview Preparation Lab — Timed Mock Q&A & STAR Rubric Evaluation"),
+    ("08_interview_prep_assistant.png", "Figure 8: AI Voice & Rubric Interview Lab — WPM Pacing, STAR Scoring & Follow-Up Probing"),
 ]
 
 SECTIONS = [
@@ -66,7 +66,9 @@ SECTIONS = [
             "4) AI Resume Analyzer: Audits resume text for ATS keyword coverage across 6 technical roles, detects strong action verbs and quantified impact metrics, highlights missing skills, and rewrites weak bullets.",
             "5) Career Recommendation Engine: Computes multi-factor career fit across 7 industry roles (42% skill overlap, 24% GPA readiness, 20% stream fit, 14% lab/mock engagement) and links directly to roadmap generation.",
             "6) Personalized Learning Path Generator: Synthesizes an interactive 4-week study and skill-bridge sprint persisted in SQLite with completion tracking.",
-            "7) AI Interview Preparation Assistant: Provides timed 3-minute mock technical and STAR behavioral drills scored across Clarity, Technical Depth, and Structure rubrics.",
+            "7) AI Voice & Rubric Interview Lab: Provides timed 3-minute mock technical and STAR behavioral drills with browser Web Speech dictation, speaking pace (WPM) & filler-word detection, and dynamic follow-up probing questions.",
+            "8) 12-Month AI Digital Twin & Multi-Engine Copilot: Simulates baseline vs. optimized 12-month score & placement curves, compares 3-track career ROI, drafts tailored SOPs and recruiter outreach, and displays an explicit 4-engine evidence trace.",
+            "9) Live GitHub Proof-of-Work Verifier: Queries the GitHub public REST API to verify claimed resume skills against real repositories, commit activity, and languages, recommending concrete capstone projects to close unverified gaps.",
         ],
     ),
     (
@@ -126,7 +128,10 @@ SECTIONS = [
             "GET / POST /api/resume: Parses resume text for ATS skill coverage across 6 target roles, logs results to SQLite, and generates bullet rewrites.",
             "GET /api/careers: Computes ranked career recommendations, skill coverage percentages, and gap lists for the selected student.",
             "GET / POST / PATCH /api/learning-path: Generates and persists 4-week study sprints in SQLite and toggles task completion state.",
-            "GET / POST /api/interview: Serves role-specific technical/STAR prompts, scores answers across 3 rubric dimensions, and logs session history.",
+            "GET / POST /api/interview: Serves role-specific technical/STAR prompts, computes WPM pacing, filler words, 3-dimension rubric scores, and follow-up probing questions.",
+            "GET /api/trajectory: Simulates 12-month Digital Twin academic/placement curves and 3-track Career ROI comparisons.",
+            "POST /api/github-audit: Queries GitHub public repositories to audit proof-of-work vs. claimed resume skills and suggest capstones.",
+            "POST /api/copilot: Orchestrates ML Predictor, Career Matcher, Admissions, and Digital Twin to synthesize grounded strategy, SOPs, or recruiter outreach.",
         ],
     ),
     (
