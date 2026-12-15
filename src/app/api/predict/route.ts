@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { predictStudentOutcome, type StudentMetricsInput } from "@/lib/ml/predictor";
 import { generateWithGemini } from "@/lib/ai/gemini";
 
+export const maxDuration = 30;
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();

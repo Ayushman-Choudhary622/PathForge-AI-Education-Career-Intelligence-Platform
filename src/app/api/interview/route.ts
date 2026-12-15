@@ -3,6 +3,8 @@ import { getDb } from "@/lib/db/client";
 import { evaluateInterviewAnswer, INTERVIEW_BANK } from "@/lib/engines/interview";
 import { generateWithGemini } from "@/lib/ai/gemini";
 
+export const maxDuration = 30;
+
 export async function GET() {
   const db = getDb();
   const history = db

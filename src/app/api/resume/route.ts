@@ -3,6 +3,8 @@ import { getDb } from "@/lib/db/client";
 import { analyzeResumeText, ROLE_SKILL_PROFILES } from "@/lib/engines/resume";
 import { generateWithGemini } from "@/lib/ai/gemini";
 
+export const maxDuration = 30;
+
 export async function GET() {
   return NextResponse.json({ roles: Object.keys(ROLE_SKILL_PROFILES) });
 }

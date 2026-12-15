@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapStudentRow } from "@/lib/db/client";
 import { runMultiModuleCopilot } from "@/lib/engines/copilot";
 
+export const maxDuration = 30;
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();

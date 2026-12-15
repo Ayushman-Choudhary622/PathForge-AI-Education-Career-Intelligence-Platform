@@ -3,6 +3,8 @@ import { getDb, mapStudentRow } from "@/lib/db/client";
 import { buildLocalAdmissionAdvice, evaluateAdmissions } from "@/lib/engines/admissions";
 import { generateWithGemini } from "@/lib/ai/gemini";
 
+export const maxDuration = 30;
+
 export async function GET(req: NextRequest) {
   const studentId = Number(req.nextUrl.searchParams.get("studentId") || 1);
   const db = getDb();
