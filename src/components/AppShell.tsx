@@ -30,16 +30,16 @@ interface Props {
 }
 
 const NAV_ITEMS: { id: ModuleTab; label: string; icon: React.ReactNode }[] = [
-  { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
-  { id: "digital-twin", label: "AI Twin & Copilot", icon: <Bot className="h-4 w-4" /> },
-  { id: "github-audit", label: "GitHub Proof-of-Work", icon: <GitBranch className="h-4 w-4" /> },
-  { id: "students", label: "Student Management", icon: <Users className="h-4 w-4" /> },
-  { id: "predictor", label: "Score Predictor", icon: <Activity className="h-4 w-4" /> },
-  { id: "admissions", label: "Admission Assistant", icon: <GraduationCap className="h-4 w-4" /> },
-  { id: "resume", label: "Resume Analyzer", icon: <FileSearch className="h-4 w-4" /> },
-  { id: "careers", label: "Career Engine", icon: <Briefcase className="h-4 w-4" /> },
-  { id: "learning-path", label: "Learning Path", icon: <Compass className="h-4 w-4" /> },
-  { id: "interview", label: "Interview Prep", icon: <MessageSquareCode className="h-4 w-4" /> },
+  { id: "overview", label: "Dashboard", icon: <LayoutDashboard className="h-4 w-4" /> },
+  { id: "digital-twin", label: "Goal Simulator & AI", icon: <Bot className="h-4 w-4" /> },
+  { id: "github-audit", label: "GitHub Code Check", icon: <GitBranch className="h-4 w-4" /> },
+  { id: "students", label: "Students List", icon: <Users className="h-4 w-4" /> },
+  { id: "predictor", label: "Marks Predictor", icon: <Activity className="h-4 w-4" /> },
+  { id: "admissions", label: "College & Cutoffs", icon: <GraduationCap className="h-4 w-4" /> },
+  { id: "resume", label: "Resume Checker", icon: <FileSearch className="h-4 w-4" /> },
+  { id: "careers", label: "Career Matches", icon: <Briefcase className="h-4 w-4" /> },
+  { id: "learning-path", label: "4-Week Study Plan", icon: <Compass className="h-4 w-4" /> },
+  { id: "interview", label: "Interview Practice", icon: <MessageSquareCode className="h-4 w-4" /> },
 ];
 
 export function AppShell({
@@ -66,8 +66,8 @@ export function AppShell({
                 PF
               </div>
               <div>
-                <div className="text-sm font-bold tracking-tight text-slate-900">PathForge AI</div>
-                <div className="text-[11px] text-slate-500">Education & Career OS</div>
+                <div className="text-sm font-bold tracking-tight text-slate-900">PathForge</div>
+                <div className="text-[11px] text-slate-500">Student Career & Study Hub</div>
               </div>
             </div>
           </div>
@@ -123,7 +123,7 @@ export function AppShell({
             <span>/</span>
             <span>Problem Statement 01</span>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ml-1">
-              <Sparkles className="h-3 w-3" /> SQLite + Hybrid ML Live
+              <Sparkles className="h-3 w-3" /> SQLite + ML Ready
             </span>
           </div>
 

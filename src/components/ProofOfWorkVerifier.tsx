@@ -57,13 +57,13 @@ export function ProofOfWorkVerifier({ student }: Props) {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          Live GitHub Proof-of-Work Verifier
+          GitHub Code Checker
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Code Evidence Audit: Resume Claims vs. Public Repositories
+          Do Your Public Projects Prove Your Resume Skills?
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Cross-checks claimed skills for <span className="font-semibold text-slate-800">{student.full_name}</span> against real GitHub repositories, languages, and commit documentation.
+          Checks real public repositories for <span className="font-semibold text-slate-800">{student.full_name}</span> against claimed skills so students know what to build next.
         </p>
       </div>
 

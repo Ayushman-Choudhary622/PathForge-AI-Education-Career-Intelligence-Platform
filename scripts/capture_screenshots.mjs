@@ -31,36 +31,36 @@ const ARCH_HTML = `<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <h1>PathForge — System Architecture (PS-01 Education &amp; Career Intelligence)</h1>
-  <p class="sub">Zero-cost full-stack architecture uniting Next.js App Router, SQLite, offline Python/NumPy ML, live GitHub Proof-of-Work audit, 12-month Digital Twin, and optional Gemini 4 Hydrogen.</p>
+  <h1>PathForge — How Everything Connects Under the Hood</h1>
+  <p class="sub">Zero-cost student architecture: Next.js frontend + built-in SQLite + Python ML weights + GitHub API + optional free Gemini key.</p>
   <div class="grid">
     <div class="col">
-      <div class="col-title">1. Presentation Tier (Next.js 16 + Tailwind)</div>
-      <div class="box"><strong>Overview &amp; Student Management</strong><span>Cohort KPIs, SVG risk donut, CRUD &amp; CSV export</span></div>
-      <div class="box"><strong>AI Digital Twin &amp; Multi-Engine Copilot</strong><span>12-month trajectory chart, ROI matrix &amp; SOP/Outreach draft</span></div>
-      <div class="box"><strong>GitHub Proof-of-Work &amp; ATS Resume Lab</strong><span>Live repo audit vs. claimed skills &amp; bullet rewriter</span></div>
-      <div class="box"><strong>Predictor, Admissions, Careers &amp; Voice Lab</strong><span>What-If sliders, Web Speech mic, WPM &amp; STAR probing</span></div>
+      <div class="col-title">1. What the Student Sees (Next.js UI)</div>
+      <div class="box"><strong>Dashboard &amp; Students List</strong><span>Cohort stats, risk circle chart, add/filter &amp; CSV export</span></div>
+      <div class="box"><strong>12-Month Goal Simulator &amp; Advisor</strong><span>Baseline vs. improved curve, 3-path ROI &amp; SOP/DM drafts</span></div>
+      <div class="box"><strong>GitHub Code Check &amp; Resume Audit</strong><span>Real repo skill verification &amp; bullet point rewriter</span></div>
+      <div class="box"><strong>Marks Predictor, Cutoffs &amp; Voice Prep</strong><span>10 habit sliders, mic speech pace (WPM) &amp; STAR probing</span></div>
     </div>
     <div class="arrow">→</div>
     <div class="col">
-      <div class="col-title">2. API &amp; Intelligence Tier (11 REST Routes)</div>
-      <div class="box"><strong>/api/copilot &amp; /api/trajectory</strong><span>Multi-engine reasoning trace &amp; 12-month curve simulation</span></div>
-      <div class="box"><strong>/api/github-audit &amp; /api/careers</strong><span>Live GitHub REST verification &amp; multi-factor skill fit</span></div>
-      <div class="box"><strong>/api/predict &amp; /api/admissions</strong><span>Standardized Ridge + Logistic inference &amp; cutoff advisor</span></div>
-      <div class="box"><strong>/api/resume, /api/learning-path, /api/interview</strong><span>ATS parser, 4-week roadmap &amp; WPM/filler/STAR scorer</span></div>
+      <div class="col-title">2. Backend APIs (11 Next.js Routes)</div>
+      <div class="box"><strong>/api/copilot &amp; /api/trajectory</strong><span>Combines 4 tools + projects 12-month progress</span></div>
+      <div class="box"><strong>/api/github-audit &amp; /api/careers</strong><span>Checks live GitHub repos &amp; ranks 7 career paths</span></div>
+      <div class="box"><strong>/api/predict &amp; /api/admissions</strong><span>Runs Ridge/Logistic ML math &amp; checks college cutoffs</span></div>
+      <div class="box"><strong>/api/resume, /api/learning-path, /api/interview</strong><span>ATS checker, 4-week study tasks &amp; WPM/filler scorer</span></div>
     </div>
     <div class="arrow">→</div>
     <div class="col">
-      <div class="col-title">3. Data, ML &amp; External Integration Tier</div>
-      <div class="box"><strong>SQLite (Node built-in node:sqlite)</strong><span>WAL mode tables: students, learning_tasks, interviews, resumes</span></div>
-      <div class="box"><strong>Trained ML Artifacts (ml/artifacts/)</strong><span>1,500-row dataset -> 5-fold CV weights JSON</span></div>
-      <div class="box"><strong>GitHub Public API + @google/genai</strong><span>Live repo proof-of-work + gemini-4-hydrogen with $0 fallback</span></div>
+      <div class="col-title">3. Storage, ML Weights &amp; AI</div>
+      <div class="box"><strong>SQLite (Node built-in node:sqlite)</strong><span>Saves students, study tasks, interview logs &amp; resume checks</span></div>
+      <div class="box"><strong>Trained Weights (ml/artifacts/)</strong><span>1,500-row dataset trained via 5-fold CV in Python/NumPy</span></div>
+      <div class="box"><strong>GitHub Public API + @google/genai</strong><span>Free GitHub repo checks + gemini-4-hydrogen with ₹0 fallback</span></div>
     </div>
   </div>
   <div class="footer">
-    <div class="pill"><strong>Proof-of-Work Verification:</strong> Cross-checks claimed resume skills against real public GitHub repositories.</div>
-    <div class="pill"><strong>12-Month Digital Twin:</strong> Simulates score lift, risk reduction &amp; 3-track career ROI curves.</div>
-    <div class="pill"><strong>Grounded Multi-Engine Copilot:</strong> Exposes an explicit 4-engine evidence trace on every recommendation.</div>
+    <div class="pill"><strong>Real Code Proof:</strong> Checks if claimed resume skills actually appear in public GitHub repos.</div>
+    <div class="pill"><strong>12-Month Simulator:</strong> Shows how fixing backlogs or adding study hours changes career odds.</div>
+    <div class="pill"><strong>No Fake AI Guesses:</strong> Runs math and DB checks first, then uses AI only to explain and coach.</div>
   </div>
 </div>
 </body>

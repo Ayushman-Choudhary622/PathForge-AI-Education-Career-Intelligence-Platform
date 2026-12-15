@@ -111,13 +111,13 @@ export function OverviewDashboard({ students, activeStudent, onSelectStudent, on
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Cohort Intelligence Overview
+            Student Dashboard
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Education & Career Readiness Command Center
+            Marks, Career Readiness &amp; Study Planner
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Live SQLite cohort analytics backed by a 5-fold cross-validated ML pipeline ({modelMetrics.dataset.rows.toLocaleString()} training records).
+            Tracks student records in SQLite and runs predictions trained on {modelMetrics.dataset.rows.toLocaleString()} student rows.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -125,13 +125,13 @@ export function OverviewDashboard({ students, activeStudent, onSelectStudent, on
             onClick={() => onNavigate("digital-twin")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
           >
-            AI Digital Twin &amp; Copilot <ArrowUpRight className="h-4 w-4" />
+            12-Month Goal Simulator <ArrowUpRight className="h-4 w-4" />
           </button>
           <button
             onClick={() => onNavigate("predictor")}
             className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition-colors cursor-pointer"
           >
-            Run What-If Simulator <ArrowUpRight className="h-4 w-4" />
+            Try Marks Predictor <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
       </div>

@@ -74,13 +74,13 @@ export function ResumeAnalyzer({ student, geminiKey }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            AI Resume & ATS Analyzer
+            Resume Checker
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            ATS Keyword Audit, Impact Scoring & Bullet Rewriter
+            Resume Skill Check &amp; Line Rewriter
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Paste a student resume below to benchmark ATS match, quantified impact, and missing role competencies.
+            Paste a resume to check missing job keywords, measurable results, and how to strengthen weak bullet points.
           </p>
         </div>
         <button

@@ -24,13 +24,13 @@ export function CareerExplorer({ student, onNavigate }: Props) {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          Career Recommendation Engine
+          Career Matcher
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Multi-Factor Career Fit & Skill-Gap Matrix
+          Best-Fit Careers &amp; Missing Skills
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Ranked tracks for <span className="font-semibold text-slate-800">{student.full_name}</span> combining current skills ({student.skills.join(", ")}), GPA ({student.prev_semester_gpa}), and lab readiness.
+          Matches <span className="font-semibold text-slate-800">{student.full_name}</span> using current skills ({student.skills.join(", ")}), GPA ({student.prev_semester_gpa}), and lab score.
         </p>
       </div>
 

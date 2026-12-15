@@ -41,22 +41,22 @@ const JOURNEY_FLOW_HTML = `<!DOCTYPE html>
 <div class="canvas">
   <div class="header">
     <div>
-      <h1>How PathForge AI Works — End-to-End Student &amp; Career Flow</h1>
-      <p class="sub">One shared student record dynamically powers all 7 Problem Statement 01 intelligence modules.</p>
+      <h1>How PathForge Works (From Student Marks to Career Plan)</h1>
+      <p class="sub">One student profile stored in SQLite connects all 7 tools so advice stays accurate and personal.</p>
     </div>
-    <div class="badge">CLOSED-LOOP INTELLIGENCE</div>
+    <div class="badge">FULL STUDENT WORKFLOW</div>
   </div>
 
   <div class="row">
     <div class="node blue">
       <div>
-        <div class="step">Step 1 · Capture</div>
-        <div class="title">Student Profile (SQLite)</div>
+        <div class="step">Step 1 · Save Profile</div>
+        <div class="title">Student Data (SQLite)</div>
         <ul class="list">
-          <li>GPA, Attendance &amp; Mock Scores</li>
+          <li>GPA, Attendance &amp; Mock Tests</li>
           <li>Study Hours, Sleep &amp; Backlogs</li>
-          <li>Technical Skills &amp; Interests</li>
-          <li>CSV Cohort Export &amp; Search</li>
+          <li>Skills &amp; Career Interests</li>
+          <li>Search, Filter &amp; CSV Export</li>
         </ul>
       </div>
     </div>
@@ -66,12 +66,12 @@ const JOURNEY_FLOW_HTML = `<!DOCTYPE html>
     <div class="node emerald">
       <div>
         <div class="step">Step 2 · Predict</div>
-        <div class="title">Explainable ML Engine</div>
+        <div class="title">Marks &amp; Risk ML Model</div>
         <ul class="list">
           <li>Ridge Regression (R² = 0.8988)</li>
-          <li>Predicted Score + 90% CI</li>
-          <li>Risk Classifier (97.1% Acc)</li>
-          <li>Exact Point Drivers (+/- pts)</li>
+          <li>Expected Score Range</li>
+          <li>Risk Warning (97.1% Acc)</li>
+          <li>What Helps vs. Hurts (+/- pts)</li>
         </ul>
       </div>
     </div>
@@ -80,13 +80,13 @@ const JOURNEY_FLOW_HTML = `<!DOCTYPE html>
 
     <div class="node amber">
       <div>
-        <div class="step">Step 3 · Verify &amp; Simulate</div>
-        <div class="title">Standout AI Differentiators</div>
+        <div class="step">Step 3 · Check &amp; Practice</div>
+        <div class="title">Career &amp; Skill Tools</div>
         <ul class="list">
-          <li>12-Month Digital Twin &amp; ROI</li>
-          <li>Live GitHub Proof-of-Work Audit</li>
-          <li>Multi-Engine Copilot + SOP Draft</li>
-          <li>Voice Mic, WPM &amp; STAR Probing</li>
+          <li>12-Month Goal Simulator</li>
+          <li>GitHub Code Proof Checker</li>
+          <li>College Cutoffs &amp; Resume Audit</li>
+          <li>Voice &amp; Speed Interview Prep</li>
         </ul>
       </div>
     </div>
@@ -95,21 +95,21 @@ const JOURNEY_FLOW_HTML = `<!DOCTYPE html>
 
     <div class="node indigo">
       <div>
-        <div class="step">Step 4 · Act</div>
-        <div class="title">4-Week Adaptive Roadmap</div>
+        <div class="step">Step 4 · Take Action</div>
+        <div class="title">4-Week Study Plan</div>
         <ul class="list">
-          <li>Priority Backlog &amp; Weak Alerts</li>
-          <li>Weekly Time-Budgeted Sprints</li>
-          <li>Interactive Task Checklists</li>
-          <li>Persisted Progress Tracking</li>
+          <li>Alerts for Weak Areas</li>
+          <li>Weekly Study Hour Budget</li>
+          <li>Interactive Task Checkboxes</li>
+          <li>Saved Progress in Database</li>
         </ul>
       </div>
     </div>
   </div>
 
   <div class="loop">
-    <span><strong>Feedback Loop:</strong> Completing roadmap sprints or simulating higher mock scores updates predictions, admission fit, and career readiness immediately.</span>
-    <span><strong>Cost: $0.00</strong> · Runs 100% offline or with free Gemini API</span>
+    <span><strong>Closed Loop:</strong> When you tick off study tasks or raise mock test scores, your predicted marks, college chances, and career fit update automatically.</span>
+    <span><strong>Free to Run ($0)</strong> · Works offline + optional Gemini key</span>
   </div>
 </div>
 </body>
@@ -142,38 +142,38 @@ const AI_DECISION_FLOW_HTML = `<!DOCTYPE html>
 </head>
 <body>
 <div class="canvas">
-  <h1>Zero-Hallucination Hybrid AI Decision Flowchart</h1>
-  <p class="sub">Every generative request is grounded in verified SQLite student records and deterministic ML / ATS outputs, with instant local fallback.</p>
+  <h1>How the AI Stays Accurate (No Guesswork or Fake Numbers)</h1>
+  <p class="sub">Instead of asking an LLM to guess from scratch, PathForge calculates real numbers first and uses AI only to explain and coach.</p>
   <div class="diagram">
     <div class="box">
-      <span class="tag t-blue">1. User Action</span>
-      <h3>Student Query / Audit</h3>
-      <p>What-If slider, Admission question, Resume paste, or Mock Interview answer.</p>
+      <span class="tag t-blue">1. Student Input</span>
+      <h3>Action or Question</h3>
+      <p>Move sliders, ask about college cutoffs, paste a resume, or answer an interview question.</p>
     </div>
     <div class="arrow">➜</div>
     <div class="box">
-      <span class="tag t-slate">2. Grounding Layer</span>
-      <h3>SQLite + Deterministic ML</h3>
-      <p>Fetches verified GPA, backlogs &amp; computes Ridge score, ATS match, or STAR rubric locally first.</p>
+      <span class="tag t-slate">2. Real Math &amp; DB Check</span>
+      <h3>SQLite + ML + Rule Checks</h3>
+      <p>Reads actual GPA &amp; backlogs from SQLite and runs Ridge ML, ATS match, or rubric scoring locally.</p>
     </div>
     <div class="arrow">➜</div>
     <div class="split">
       <div class="box branch-a">
-        <span class="tag t-purple">Path A · GEMINI_API_KEY Set</span>
-        <h3>@google/genai (gemini-4-hydrogen)</h3>
-        <p>Generates concise natural-language coaching strictly grounded in Step 2 metrics.</p>
+        <span class="tag t-purple">If Gemini Key Added</span>
+        <h3>Gemini 4 Hydrogen (@google/genai)</h3>
+        <p>Turns those exact numbers into clear, friendly coaching tips and SOP drafts.</p>
       </div>
       <div class="box branch-b">
-        <span class="tag t-green">Path B · No Key / Offline ($0)</span>
-        <h3>Deterministic Analytical Advisor</h3>
-        <p>Returns calibrated rule &amp; rubric guidance in &lt;5ms with zero API dependency.</p>
+        <span class="tag t-green">If No Key / Offline (₹0)</span>
+        <h3>Built-In Local Advisor</h3>
+        <p>Uses smart rule-based templates to give fast, accurate feedback offline at zero cost.</p>
       </div>
     </div>
     <div class="arrow">➜</div>
     <div class="box">
-      <span class="tag t-blue">4. Verified Output</span>
-      <h3>Explainable UI + SQLite Log</h3>
-      <p>Renders score, transparent attribution, engine badge, and persists session history.</p>
+      <span class="tag t-blue">4. Clear Output</span>
+      <h3>Result + Evidence Shown</h3>
+      <p>Shows the score, why you got it, which engine ran, and saves history to SQLite.</p>
     </div>
   </div>
 </div>
@@ -199,7 +199,7 @@ async function main() {
   await page.screenshot({ path: path.join(DOCS_DIR, "flowchart_ai_decision.png") });
 
   await browser.close();
-  console.log("Generated flowchart_user_journey.png and flowchart_ai_decision.png");
+  console.log("Generated updated student-friendly flowcharts.");
 }
 
 main().catch((err) => {

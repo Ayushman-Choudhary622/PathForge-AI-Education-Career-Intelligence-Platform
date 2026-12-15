@@ -66,13 +66,13 @@ export function LearningPathBuilder({ student, initialGoal }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Personalized Learning Path Generator
+            4-Week Study Plan Builder
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Adaptive 4-Week Study & Skill-Bridge Roadmap
+            Your Weekly Study &amp; Skill Roadmap
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Generated for <span className="font-semibold text-slate-800">{student.full_name}</span> based on ML weak-spot diagnostics and target career milestones.
+            Built for <span className="font-semibold text-slate-800">{student.full_name}</span> based on weak subjects, pending backlogs, and career goals.
           </p>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs">

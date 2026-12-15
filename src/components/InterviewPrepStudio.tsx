@@ -143,13 +143,13 @@ export function InterviewPrepStudio({ student, geminiKey }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            AI Voice &amp; Rubric Interview Lab
+            Mock Interview Practice
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Mock Technical &amp; STAR Behavioral Interview Studio
+            Practice Technical &amp; Behavioral Questions
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Includes browser voice dictation, speaking pace (WPM) &amp; filler-word detection, STAR scoring, and follow-up probing.
+            Speak with your mic or type under a 3-minute timer to check speed (WPM), filler words, and follow-up questions.
           </p>
         </div>
         <div className="flex items-center gap-2">

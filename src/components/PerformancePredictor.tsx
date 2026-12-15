@@ -105,13 +105,13 @@ export function PerformancePredictor({ student, geminiKey, onRefresh }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Explainable Student Performance Prediction
+            Student Marks &amp; Risk Predictor
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            ML Score Predictor & Intervention Simulator
+            Score Predictor &amp; Habit Simulator
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Adjust study habits and metrics for <span className="font-semibold text-slate-800">{student.full_name}</span> to simulate score & risk shifts in real time.
+            Move the sliders for <span className="font-semibold text-slate-800">{student.full_name}</span> to see how study habits affect final marks and risk.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -240,10 +240,10 @@ export function PerformancePredictor({ student, geminiKey, onRefresh }: Props) {
           {/* Feature Contributions (Explainable AI) */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
             <h3 className="text-sm font-semibold text-slate-900">
-              Model Feature Attribution (Points vs. Cohort Mean)
+              What Is Helping vs. Hurting the Score
             </h3>
             <p className="text-xs text-slate-500 mb-3">
-              Exact standardized Ridge coefficient contribution pushing the score up or down
+              Exact points added or lost by each habit compared to the dataset average
             </p>
             <div className="space-y-2.5">
               {prediction.contributions.slice(0, 7).map((item) => {

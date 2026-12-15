@@ -48,14 +48,14 @@ export function AdmissionAssistant({ student, geminiKey }: Props) {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          AI Admission Assistant
+          College &amp; Scholarship Finder
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Program Eligibility, Cutoff Probability & Scholarship Advisor
+          Check Program Eligibility, Cutoffs &amp; Scholarships
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Evaluates <span className="font-semibold text-slate-800">{student.full_name}</span> ({student.stream}, GPA{" "}
-          {student.prev_semester_gpa.toFixed(2)}, {student.backlogs_count} backlogs) across degree & fellowship tracks.
+          Checks where <span className="font-semibold text-slate-800">{student.full_name}</span> ({student.stream}, GPA{" "}
+          {student.prev_semester_gpa.toFixed(2)}, {student.backlogs_count} backlogs) qualifies across degree &amp; fellowship tracks.
         </p>
       </div>
 

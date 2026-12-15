@@ -109,9 +109,9 @@ export async function runMultiModuleCopilot(params: {
         : `Top strengths: ${positiveDrivers.map((d) => `${d.label} (+${d.contribution} pts)`).join(", ")}.`;
 
     localAnswer =
-      `Executive Assessment for ${student.full_name}: ML Ridge Regression projects ${prediction.predictedScore}% (${prediction.riskLevel} risk at ${Math.round(prediction.riskProbability * 100)}%). ` +
-      `${dragText} Over a 12-month Digital Twin simulation (+4 study hrs/wk and 0 backlogs), projected score rises by +${trajectory.scoreGain} pts to ${trajectory.projected12MoScore}%. ` +
-      `Best-fit career is ${topCareer.track.title} (${topCareer.matchScore}% match) — closing ${topCareer.skillGaps.slice(0, 2).join(" & ") || "capstone testing"} unlocks immediate placement readiness alongside ${topAdmission.program.title} (${topAdmission.scholarshipTier}).`;
+      `Summary for ${student.full_name}: Our Ridge ML model predicts ${prediction.predictedScore}% (${prediction.riskLevel} risk, ${Math.round(prediction.riskProbability * 100)}%). ` +
+      `${dragText} In the 12-month simulator (+4 study hrs/week and clearing backlogs), the score improves by +${trajectory.scoreGain} pts to ${trajectory.projected12MoScore}%. ` +
+      `Top career match is ${topCareer.track.title} (${topCareer.matchScore}% match) — building projects in ${topCareer.skillGaps.slice(0, 2).join(" & ") || "testing"} helps both job prep and admission to ${topAdmission.program.title} (${topAdmission.scholarshipTier}).`;
   }
 
   return {
