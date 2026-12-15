@@ -2,6 +2,9 @@
   "name": "pathforge-ai",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "description": "PathForge — AI-Powered Education & Career Intelligence Platform for SVC Buildathon 2026 (PS 01)",
   "scripts": {
     "dev": "next dev",

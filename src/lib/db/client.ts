@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { INITIAL_STUDENTS } from "./seed";
@@ -38,15 +39,29 @@ export interface LearningTaskRecord {
   created_at: string;
 }
 
-let dbInstance: DatabaseSync | null = null;
+export interface DbStatementLike {
+  get(...args: unknown[]): unknown;
+  all(...args: unknown[]): unknown[];
+  run(...args: unknown[]): { lastInsertRowid: number | bigint; changes: number | bigint };
+}
+
+export interface DbClientLike {
+  exec(sql: string): void;
+  prepare(sql: string): DbStatementLike;
+}
+
+let dbInstance: DbClientLike | null = null;
 
 function resolveDbPath(): string {
   const configured = process.env.PATHFORGE_DB_PATH?.trim();
   if (configured) return configured;
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), "pathforge.db");
+  }
   return path.join(process.cwd(), "data", "pathforge.db");
 }
 
-function initSchema(db: DatabaseSync): void {
+function initSchema(db: DbClientLike): void {
   db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
@@ -115,7 +130,7 @@ function initSchema(db: DatabaseSync): void {
   `);
 }
 
-function seedIfEmpty(db: DatabaseSync): void {
+function seedIfEmpty(db: DbClientLike): void {
   const row = db.prepare("SELECT COUNT(*) AS count FROM students").get() as { count: number };
   if (row.count > 0) return;
 
@@ -170,15 +185,192 @@ function seedIfEmpty(db: DatabaseSync): void {
   }
 }
 
-export function getDb(): DatabaseSync {
-  if (dbInstance) return dbInstance;
-  const dbPath = resolveDbPath();
-  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  const db = new DatabaseSync(dbPath);
-  initSchema(db);
+/**
+ * Lightweight in-memory fallback if a serverless runtime lacks unflagged node:sqlite.
+ */
+function createMemoryFallbackDb(): DbClientLike {
+  const students: Record<string, unknown>[] = [];
+  const tasks: Record<string, unknown>[] = [];
+  const interviews: Record<string, unknown>[] = [];
+  const resumes: Record<string, unknown>[] = [];
+  let seq = { students: 0, tasks: 0, interviews: 0, resumes: 0 };
+
+  const db: DbClientLike = {
+    exec() {},
+    prepare(rawSql: string): DbStatementLike {
+      const sql = rawSql.replace(/\s+/g, " ").trim();
+      return {
+        get(...args: unknown[]) {
+          if (sql.includes("SELECT COUNT(*) AS studentCount FROM students")) {
+            return { studentCount: students.length };
+          }
+          if (sql.includes("SELECT COUNT(*) AS count FROM students")) {
+            return { count: students.length };
+          }
+          if (sql.includes("SELECT COUNT(*) AS c FROM students")) {
+            return { c: students.length };
+          }
+          if (sql.includes("SELECT COUNT(*) AS c FROM resume_analyses WHERE student_id = ?")) {
+            const sid = Number(args[0]);
+            return { c: resumes.filter((r) => Number(r.student_id) === sid).length };
+          }
+          if (sql.includes("SELECT * FROM students WHERE id = ?")) {
+            const id = Number(args[0]);
+            return students.find((s) => Number(s.id) === id);
+          }
+          return undefined;
+        },
+        all(...args: unknown[]) {
+          if (sql.includes("FROM students ORDER BY id ASC")) {
+            return [...students];
+          }
+          if (sql.includes("FROM learning_tasks WHERE student_id = ?")) {
+            const sid = Number(args[0]);
+            return tasks
+              .filter((t) => Number(t.student_id) === sid)
+              .sort((a, b) => Number(a.week_number) - Number(b.week_number) || Number(a.id) - Number(b.id));
+          }
+          if (sql.includes("FROM interview_sessions ORDER BY id DESC")) {
+            return [...interviews].reverse().slice(0, 10);
+          }
+          return [];
+        },
+        run(...args: unknown[]) {
+          const now = new Date().toISOString();
+          if (sql.startsWith("INSERT INTO students")) {
+            const id = ++seq.students;
+            students.push({
+              id,
+              code: args[0],
+              full_name: args[1],
+              email: args[2],
+              stream: args[3],
+              semester: args[4],
+              target_goal: args[5],
+              attendance_pct: args[6],
+              weekly_study_hours: args[7],
+              assignment_completion_pct: args[8],
+              prev_semester_gpa: args[9],
+              mock_test_avg: args[10],
+              practice_problems_weekly: args[11],
+              lab_engagement_score: args[12],
+              sleep_hours_avg: args[13],
+              extracurricular_hours: args[14],
+              backlogs_count: args[15],
+              skills_json: args[16],
+              interests_json: args[17],
+              created_at: now,
+            });
+            return { lastInsertRowid: id, changes: 1 };
+          }
+          if (sql.startsWith("UPDATE students SET")) {
+            const id = Number(args[10]);
+            const row = students.find((s) => Number(s.id) === id);
+            if (row) {
+              row.attendance_pct = args[0];
+              row.weekly_study_hours = args[1];
+              row.assignment_completion_pct = args[2];
+              row.prev_semester_gpa = args[3];
+              row.mock_test_avg = args[4];
+              row.practice_problems_weekly = args[5];
+              row.lab_engagement_score = args[6];
+              row.sleep_hours_avg = args[7];
+              row.extracurricular_hours = args[8];
+              row.backlogs_count = args[9];
+              return { lastInsertRowid: id, changes: 1 };
+            }
+            return { lastInsertRowid: 0, changes: 0 };
+          }
+          if (sql.startsWith("DELETE FROM students WHERE id = ?")) {
+            const id = Number(args[0]);
+            const idx = students.findIndex((s) => Number(s.id) === id);
+            if (idx >= 0) students.splice(idx, 1);
+            return { lastInsertRowid: 0, changes: idx >= 0 ? 1 : 0 };
+          }
+          if (sql.startsWith("DELETE FROM learning_tasks WHERE student_id = ?")) {
+            const sid = Number(args[0]);
+            for (let i = tasks.length - 1; i >= 0; i--) {
+              if (Number(tasks[i].student_id) === sid) tasks.splice(i, 1);
+            }
+            return { lastInsertRowid: 0, changes: 1 };
+          }
+          if (sql.startsWith("INSERT INTO learning_tasks")) {
+            const id = ++seq.tasks;
+            tasks.push({
+              id,
+              student_id: args[0],
+              week_number: args[1],
+              title: args[2],
+              subject: args[3],
+              focus_type: args[4],
+              estimated_mins: args[5],
+              status: args[6] ?? "pending",
+              created_at: now,
+            });
+            return { lastInsertRowid: id, changes: 1 };
+          }
+          if (sql.startsWith("UPDATE learning_tasks SET status = ? WHERE id = ?")) {
+            const task = tasks.find((t) => Number(t.id) === Number(args[1]));
+            if (task) task.status = args[0];
+            return { lastInsertRowid: Number(args[1]), changes: task ? 1 : 0 };
+          }
+          if (sql.startsWith("INSERT INTO interview_sessions")) {
+            const id = ++seq.interviews;
+            interviews.push({
+              id,
+              student_id: args[0],
+              target_role: args[1],
+              question: args[2],
+              answer: args[3],
+              clarity_score: args[4],
+              technical_score: args[5],
+              structure_score: args[6],
+              overall_score: args[7],
+              feedback: args[8],
+              created_at: now,
+            });
+            return { lastInsertRowid: id, changes: 1 };
+          }
+          if (sql.startsWith("INSERT INTO resume_analyses")) {
+            const id = ++seq.resumes;
+            resumes.push({
+              id,
+              student_id: args[0],
+              target_role: args[1],
+              overall_score: args[2],
+              ats_score: args[3],
+              impact_score: args[4],
+              missing_skills_json: args[5],
+              summary: args[6],
+              created_at: now,
+            });
+            return { lastInsertRowid: id, changes: 1 };
+          }
+          return { lastInsertRowid: 0, changes: 0 };
+        },
+      };
+    },
+  };
+
   seedIfEmpty(db);
-  dbInstance = db;
   return db;
+}
+
+export function getDb(): DbClientLike {
+  if (dbInstance) return dbInstance;
+
+  try {
+    const dbPath = resolveDbPath();
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    const db = new DatabaseSync(dbPath) as unknown as DbClientLike;
+    initSchema(db);
+    seedIfEmpty(db);
+    dbInstance = db;
+    return db;
+  } catch {
+    dbInstance = createMemoryFallbackDb();
+    return dbInstance;
+  }
 }
 
 export function mapStudentRow(row: Record<string, unknown>): StudentRecord {

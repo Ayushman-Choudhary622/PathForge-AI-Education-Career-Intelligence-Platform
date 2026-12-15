@@ -2,9 +2,11 @@ import { GoogleGenAI } from "@google/genai";
 
 export interface GeminiGenerationResult {
   text: string | null;
-  engine: "gemini-4-hydrogen" | "local-analytical-engine";
+  engine: "gemini-4-hydrogen" | "gemini-3.5-flash-lite" | "local-analytical-engine";
   modelUsed?: string;
 }
+
+const MODEL_CANDIDATES = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"] as const;
 
 export async function generateWithGemini(params: {
   systemInstruction: string;
@@ -19,32 +21,32 @@ export async function generateWithGemini(params: {
     };
   }
 
-  try {
-    const client = new GoogleGenAI({ apiKey });
-    const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      system_instruction: params.systemInstruction,
-      input: params.prompt,
-      store: false,
-    });
+  const client = new GoogleGenAI({ apiKey });
 
-    const output = interaction.output_text?.trim() || null;
-    if (!output) {
-      return {
-        text: null,
-        engine: "local-analytical-engine",
-      };
+  for (const model of MODEL_CANDIDATES) {
+    try {
+      const interaction = await client.interactions.create({
+        model,
+        system_instruction: params.systemInstruction,
+        input: params.prompt,
+        store: false,
+      });
+
+      const output = interaction.output_text?.trim() || null;
+      if (output) {
+        return {
+          text: output,
+          engine: model,
+          modelUsed: model,
+        };
+      }
+    } catch {
+      // Try next free-tier model candidate before falling back locally
     }
-
-    return {
-      text: output,
-      engine: "gemini-4-hydrogen",
-      modelUsed: "gemini-4-hydrogen",
-    };
-  } catch {
-    return {
-      text: null,
-      engine: "local-analytical-engine",
-    };
   }
+
+  return {
+    text: null,
+    engine: "local-analytical-engine",
+  };
 }

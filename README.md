@@ -87,6 +87,11 @@ node tests/verify_engines.mjs http://127.0.0.1:3000
 npm run ml:train
 ```
 
+### 5. Deploy Free on Vercel (Zero Credit Card)
+1. Import this GitHub repository in Vercel (Hobby tier — free, no credit card).
+2. Optionally add `GEMINI_API_KEY` from Google AI Studio (free tier, no credit card) under Project Environment Variables.
+3. Click **Deploy** — PathForge automatically stores SQLite in `/tmp/pathforge.db` (with an automatic in-memory fallback) so all routes work on serverless.
+
 ---
 
 ## App Screenshots
