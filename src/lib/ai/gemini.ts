@@ -13,7 +13,7 @@ export async function generateWithGemini(params: {
   prompt: string;
   apiKeyOverride?: string;
 }): Promise<GeminiGenerationResult> {
-  const apiKey = (params.apiKeyOverride || process.env.GEMINI_API_KEY || "").trim();
+  const apiKey = (params.apiKeyOverride || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "").trim();
   if (!apiKey) {
     return {
       text: null,
@@ -21,18 +21,45 @@ export async function generateWithGemini(params: {
     };
   }
 
-  const client = new GoogleGenAI({ apiKey });
+  const isExpressEnterpriseKey =
+    apiKey.startsWith("AQ.") || process.env.GOOGLE_GENAI_USE_VERTEXAI === "true";
+
+  const client = isExpressEnterpriseKey
+    ? new GoogleGenAI({ apiKey, enterprise: true })
+    : new GoogleGenAI({ apiKey });
 
   for (const model of MODEL_CANDIDATES) {
-    try {
-      const interaction = await client.interactions.create({
-        model,
-        system_instruction: params.systemInstruction,
-        input: params.prompt,
-        store: false,
-      });
+    // Vertex Express Mode (AQ.* keys) uses models.generateContent; AI Studio (AIza*) supports Interactions API
+    if (!isExpressEnterpriseKey) {
+      try {
+        const interaction = await client.interactions.create({
+          model,
+          system_instruction: params.systemInstruction,
+          input: params.prompt,
+          store: false,
+        });
+        const output = interaction.output_text?.trim() || null;
+        if (output) {
+          return {
+            text: output,
+            engine: model,
+            modelUsed: model,
+          };
+        }
+      } catch {
+        // Fall through to models.generateContent or next model candidate
+      }
+    }
 
-      const output = interaction.output_text?.trim() || null;
+    try {
+      const response = await client.models.generateContent({
+        model,
+        contents: params.prompt,
+        config: {
+          systemInstruction: params.systemInstruction,
+        },
+      });
+      const output = response.text?.trim() || null;
       if (output) {
         return {
           text: output,
@@ -41,7 +68,7 @@ export async function generateWithGemini(params: {
         };
       }
     } catch {
-      // Try next free-tier model candidate before falling back locally
+      // Try next model candidate before falling back locally
     }
   }
 

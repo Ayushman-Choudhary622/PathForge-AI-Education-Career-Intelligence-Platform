@@ -160,13 +160,13 @@ export function AppShell({
               </button>
             </div>
             <p className="mt-3 text-xs text-slate-600 leading-relaxed">
-              PathForge works 100% locally with trained ML models and deterministic engines at zero cost. Optionally paste a free-tier Google AI Studio key (stored only in browser session memory) to enable live <code className="font-[family-name:var(--font-mono)]">gemini-4-hydrogen</code> coaching.
+              PathForge works 100% locally with trained ML models and built-in rules at zero cost. Optionally paste a free Gemini API key (<code className="font-[family-name:var(--font-mono)]">AIza...</code> from AI Studio or <code className="font-[family-name:var(--font-mono)]">AQ....</code> Vertex Express key) for live coaching.
             </p>
             <input
               type="password"
               value={draftKey}
               onChange={(e) => setDraftKey(e.target.value)}
-              placeholder="AIza..."
+              placeholder="AIza... or AQ...."
               className="mt-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-[family-name:var(--font-mono)]"
             />
             <div className="mt-4 flex justify-end gap-2">

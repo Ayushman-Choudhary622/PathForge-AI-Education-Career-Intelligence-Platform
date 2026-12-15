@@ -14,7 +14,7 @@ export async function GET() {
       status: "ok",
       database: "sqlite (node:sqlite)",
       students: row.studentCount,
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      geminiConfigured: Boolean((process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "").trim()),
       mlModel: {
         regressionR2: metrics.regression.r2_mean,
         regressionRmse: metrics.regression.rmse_mean,
