@@ -12,7 +12,7 @@ export interface CopilotEvidenceStep {
 
 export interface CopilotResponse {
   answer: string;
-  engine: "gemini-4-hydrogen" | "gemini-3.5-flash-lite" | "local-multi-engine-orchestrator";
+  engine: "gemini-4-hydrogen" | "gemini-3.8-flash" | "gemini-3.5-flash-lite" | "gemini-flash-latest" | "local-multi-engine-orchestrator";
   evidenceTrace: CopilotEvidenceStep[];
   suggestedAction: {
     label: string;

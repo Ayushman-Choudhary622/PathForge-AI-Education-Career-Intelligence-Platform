@@ -1,5 +1,6 @@
 # PathForge — Student Marks Predictor, GitHub Checker & Career Planner
 
+> **Live App:** https://path-forge-ai-education-career-inte.vercel.app/  
 > Built for **SVC Buildathon 2026 (Problem Statement 01: AI-Powered Education & Career Intelligence Platform)** by Ayushman Choudhary.
 
 ![PathForge Visual Overview](docs/pathforge_hero_visual.jpg)
