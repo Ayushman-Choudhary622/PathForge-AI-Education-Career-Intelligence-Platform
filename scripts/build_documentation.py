@@ -171,10 +171,11 @@ def build_docx(output_path: Path):
     )
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-    table = doc.add_table(rows=5, cols=2)
+    table = doc.add_table(rows=6, cols=2)
     table.style = "Table Grid"
     meta_rows = [
         ("Project Name", "PathForge"),
+        ("Live Demo URL", "https://path-forge-ai-education-career-inte.vercel.app/"),
         ("Problem Statement", "PS 01 — AI-Powered Education & Career Intelligence Platform"),
         ("Tech Stack", "Next.js 16 (TypeScript), Tailwind CSS v4, node:sqlite, Python/NumPy ML, GitHub API, @google/genai"),
         ("ML Accuracy (5-Fold CV)", f"Ridge R² = {METRICS['regression']['r2_mean']} (RMSE {METRICS['regression']['rmse_mean']}) | Risk Acc = {METRICS['classification']['accuracy_mean']*100:.2f}%"),
@@ -307,6 +308,7 @@ def build_pdf(output_path: Path):
 
     meta_data = [
         ["Project Title", "PathForge"],
+        ["Live Demo URL", "https://path-forge-ai-education-career-inte.vercel.app/"],
         ["Problem Statement", "PS 01 — AI-Powered Education & Career Intelligence Platform"],
         ["Tech Stack", "Next.js 16 (TypeScript), Tailwind v4, node:sqlite, Python/NumPy ML, GitHub API, @google/genai"],
         [
